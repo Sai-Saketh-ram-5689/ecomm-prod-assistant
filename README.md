@@ -47,4 +47,7 @@ uvicorn prod_assistant.router.main:app --port 8000    # chat API
   repository, so it stops at startup until they are added.
 - The code targets LangChain 0.3 (`langchain.retrievers` was removed in 1.x), so `pyproject.toml` pins `langchain<1`.
 - The deployment workflows in `.github/` are not in `.github/workflows/`, so GitHub Actions does not run them.
+- `notebook/test.ipynb` is an exploration notebook. It loads the paper "Attention Is All You Need" from a local path
+  that no longer exists; the PDF and the notebook's outputs were removed because they cannot be redistributed here.
+  Download the paper from [arXiv:1706.03762](https://arxiv.org/abs/1706.03762) and change `file_path` to run it.
 - No tests.

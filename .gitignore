@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+.venv/
+
+# Secrets and runtime output
+.env
+logs/
+*.pdf
