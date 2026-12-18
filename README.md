@@ -21,7 +21,7 @@ reviews, stores them in a vector database and answers shopper questions with age
 
 ## Configuration
 
-Set these environment variables (for example in `.env`):
+Copy `.env.example` to `.env` and fill it in. It holds these settings:
 
 | Variable | Purpose |
 | --- | --- |
@@ -32,21 +32,19 @@ Set these environment variables (for example in `.env`):
 
 ## Entry points
 
-Requires Python 3.13.
+Requires Python 3.13. Install the locked dependencies with `uv sync` (or `pip install -r requirements.txt`).
 
 ```bash
 streamlit run scrapper_ui.py                          # scrape and ingest reviews
 uvicorn prod_assistant.router.main:app --port 8000    # chat API
 ```
 
-The project's dependencies are not fully declared yet (see Limitations), so install the packages imported by
-these modules (Streamlit, Selenium, LangChain, LangGraph, AstraDB, RAGAS, FastAPI, Uvicorn) before running them.
-
 ## Limitations
 
 - The MCP workflows start `prod_assistant/mcp_servers/product_search_server.py`, which is not in this repository,
   so they do not run as committed.
-- Dependencies are incomplete: `pyproject.toml` lists only FastAPI and `requirements.txt` lists only LangChain and
-  python-dotenv.
+- The chat API in `prod_assistant/router/main.py` serves `static/` and `templates/chat.html`, which are not in this
+  repository, so it stops at startup until they are added.
+- The code targets LangChain 0.3 (`langchain.retrievers` was removed in 1.x), so `pyproject.toml` pins `langchain<1`.
 - The deployment workflows in `.github/` are not in `.github/workflows/`, so GitHub Actions does not run them.
 - No tests.
